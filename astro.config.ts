@@ -21,6 +21,8 @@ export default defineConfig({
     "/recipients/thomas-b-mcgulre-jr": "/recipients/thomas-b-mcguire-jr",
     "/recipients/vernon-mcgarlty": "/recipients/vernon-mcgarity",
     "/recipients/patrick-regan-2": "/recipients/patrick-regan-1918",
+    "/recipients/ralph-pucket-jr": "/recipients/ralph-puckett-jr",
+    "/battles/action-ralph-pucket-jr-ralph-pucket-jr-undated-korean-war": "/battles/action-ralph-puckett-jr-ralph-puckett-jr-undated-korean-war",
   },
   integrations: [sitemapIntegration()],
 });

@@ -103001,17 +103001,17 @@
     "wikidataId": null
   },
   {
-    "id": "ralph-pucket-jr",
-    "name": "Ralph Pucket Jr.",
-    "nameSort": "Pucket, Ralph Jr.",
-    "last": "Pucket",
+    "id": "ralph-puckett-jr",
+    "name": "Ralph Puckett Jr.",
+    "nameSort": "Puckett, Ralph Jr.",
+    "last": "Puckett",
     "first": "Ralph",
     "homeState": null,
     "birth": null,
     "birthYear": null,
     "awards": [
       {
-        "awardId": "ralph-pucket-jr-undated-korean-war",
+        "awardId": "ralph-puckett-jr-undated-korean-war",
         "rank": "First Lieutenant",
         "unit": null,
         "branch": "U.S. Army",
@@ -103030,7 +103030,7 @@
         "sourceLabel": "U.S. Army Medal of Honor citation index",
         "extraSources": [],
         "nameNotes": [],
-        "battleId": "action-ralph-pucket-jr-ralph-pucket-jr-undated-korean-war"
+        "battleId": "action-ralph-puckett-jr-ralph-puckett-jr-undated-korean-war"
       }
     ],
     "photo": null,
