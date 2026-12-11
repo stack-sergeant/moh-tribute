@@ -22,6 +22,8 @@ export default defineConfig({
     "/recipients/vernon-mcgarlty": "/recipients/vernon-mcgarity",
     "/recipients/patrick-regan-2": "/recipients/patrick-regan-1918",
     "/recipients/ralph-pucket-jr": "/recipients/ralph-puckett-jr",
+    "/recipients/john-mackenzle": "/recipients/john-mackenzie",
+    "/recipients/isacc-sapp": "/recipients/isaac-b-sapp",
     "/battles/action-ralph-pucket-jr-ralph-pucket-jr-undated-korean-war": "/battles/action-ralph-puckett-jr-ralph-puckett-jr-undated-korean-war",
   },
   integrations: [sitemapIntegration()],
