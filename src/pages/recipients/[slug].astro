@@ -29,6 +29,9 @@ const mates = lead.battleId
       .filter(Boolean)
   : [];
 const description = recipientMetaDescription(person);
+const shareUrl = `${pageUrl(`/recipients/${person.id}`)}?utm_source=x&utm_medium=social&utm_campaign=recipient_share`;
+const shareText = `${person.name}, Medal of Honor, ${lead.conflict}. Read the citation:`;
+const xShareHref = `https://x.com/intent/post?${new URLSearchParams({ text: shareText, url: shareUrl, via: "ValorRecord" }).toString()}`;
 const shareImage = recipientShareImagePath(person);
 const structuredData = serializeJsonLd(
   recipientStructuredData(person, {
@@ -59,6 +62,9 @@ const structuredData = serializeJsonLd(
       <p class="big-facts">{[lead.rank, lead.branch].filter(Boolean).join(" · ")}</p>
       {lead.unit && <p class="big-facts">{lead.unit}</p>}
       <p class="big-facts">{[lead.actionDateLabel ?? "Date not recorded", lead.actionPlace ?? "Place not recorded"].join(" · ")}</p>
+      <p class="share-row">
+        <a class="btn ghost" href={xShareHref} target="_blank" rel="noopener" data-share="x">Share on X</a>
+      </p>
       {photo && (
         <p class="credit-line">
           {photo.licenseUrl ? <a href={photo.licenseUrl}>{photo.license}</a> : photo.license}. {photo.credit}
