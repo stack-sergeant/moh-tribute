@@ -77087,17 +77087,17 @@
     "wikidataId": null
   },
   {
-    "id": "john-mackenzle",
-    "name": "John MacKenzle",
-    "nameSort": "MacKenzle, John",
-    "last": "MacKenzle",
+    "id": "john-mackenzie",
+    "name": "John MacKenzie",
+    "nameSort": "MacKenzie, John",
+    "last": "MacKenzie",
     "first": "John",
     "homeState": "Massachusetts",
     "birth": "7 July 1886, Bridgeport, Conn.",
     "birthYear": 1886,
     "awards": [
       {
-        "awardId": "john-mackenzle-1917-world-war-i",
+        "awardId": "john-mackenzie-1917-world-war-i",
         "rank": "Chief Boatswain's Mate",
         "unit": "U.S. Navy",
         "branch": "U.S. Navy",
@@ -111038,17 +111038,17 @@
     "wikidataId": "Q16006470"
   },
   {
-    "id": "isacc-sapp",
-    "name": "Isacc Sapp",
-    "nameSort": "Sapp, Isacc",
+    "id": "isaac-b-sapp",
+    "name": "Isaac B. Sapp",
+    "nameSort": "Sapp, Isaac B.",
     "last": "Sapp",
-    "first": "Isacc",
+    "first": "Isaac",
     "homeState": "Pennsylvania",
     "birth": "1844, Philadelphia, Pa.",
     "birthYear": 1844,
     "awards": [
       {
-        "awardId": "isacc-sapp-1871-peacetime-and-interim",
+        "awardId": "isaac-b-sapp-1871-peacetime-and-interim",
         "rank": "Seaman",
         "unit": "Engineer's Force, U.S. Navy",
         "branch": "U.S. Navy",
