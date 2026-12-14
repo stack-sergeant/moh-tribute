@@ -29,6 +29,27 @@ const pinned = Object.fromEntries(
 );
 const buildDate = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
 const first = pinned[buildDate] ?? pool[0];
+const homeJsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": site.origin + "/#website",
+      name: site.name,
+      url: site.origin + "/",
+      description: site.description,
+      publisher: { "@id": site.origin + "/#organization" },
+    },
+    {
+      "@type": "Organization",
+      "@id": site.origin + "/#organization",
+      name: site.name,
+      url: site.origin + "/",
+      logo: site.origin + "/og.png",
+      sameAs: ["https://x.com/ValorRecord"],
+    },
+  ],
+});
 ---
 <Base title={site.name} overlay>
   <section class="hero">
@@ -111,6 +132,7 @@ const first = pinned[buildDate] ?? pool[0];
       Quotation published by the <a href={capersSourceUrl}>U.S. Marine Corps on DVIDS, June 2026</a>.
     </p>
   </div>
+  <script is:inline type="application/ld+json" set:html={homeJsonLd} />
 </Base>
 
 <script define:vars={{ pool, pinned }}>
