@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import RecipientStickyBar from "../../components/RecipientStickyBar.astro";
 import { recipientDocumentTitle, sourceLinkLabel } from "../../lib/page-title.mjs";
 import {
   recipientMetaDescription,
@@ -125,4 +126,5 @@ const structuredData = serializeJsonLd(
       </section>
     )}
   </div>
+  <RecipientStickyBar slug={person.id} />
 </Base>
