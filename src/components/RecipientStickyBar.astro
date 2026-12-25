@@ -1,0 +1,85 @@
+---
+import { recipientStickyBarLinks } from "../lib/sticky-bar.mjs";
+
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const { xFollowHref, emailHref, onThisDayHref } = recipientStickyBarLinks(slug);
+---
+<aside
+  id="otd-sticky-bar"
+  class="otd-sticky-bar"
+  aria-label="On This Day in Medal of Honor History"
+  data-slug={slug}
+>
+  <div class="otd-sticky-copy">
+    <a class="otd-sticky-kicker" href={onThisDayHref}>On This Day in Medal of Honor History</a>
+    <p class="otd-sticky-sub">One verified citation daily — free on X or in your inbox.</p>
+  </div>
+  <div class="otd-sticky-actions">
+    <a
+      class="btn otd-sticky-btn"
+      href={xFollowHref}
+      target="_blank"
+      rel="noopener"
+      data-sticky-cta="x-follow"
+    >Follow @ValorRecord</a>
+    <a
+      class="btn ghost otd-sticky-btn"
+      href={emailHref}
+      target="_blank"
+      rel="noopener"
+      data-sticky-cta="email-subscribe"
+    >Daily email</a>
+    <button
+      type="button"
+      class="otd-sticky-close"
+      aria-label="Dismiss daily story bar"
+    >&times;</button>
+  </div>
+</aside>
+
+<script>
+  const STORAGE_KEY = "vr-sticky-otd-dismissed";
+
+  function initStickyBar() {
+    const bar = document.getElementById("otd-sticky-bar");
+    if (!bar) return;
+
+    try {
+      if (sessionStorage.getItem(STORAGE_KEY) === "1") {
+        bar.setAttribute("hidden", "");
+        return;
+      }
+    } catch {
+      // Ignore storage errors in restricted browsing modes.
+    }
+
+    const closeBtn = bar.querySelector(".otd-sticky-close");
+    closeBtn?.addEventListener("click", () => {
+      bar.setAttribute("hidden", "");
+      try {
+        sessionStorage.setItem(STORAGE_KEY, "1");
+      } catch {
+        // Ignore storage errors.
+      }
+    });
+
+    const newsletter = document.querySelector(".newsletter");
+    if (newsletter && "IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.some((entry) => entry.isIntersecting);
+          bar.dataset.footerVisible = visible ? "true" : "false";
+        },
+        { threshold: 0.1 },
+      );
+      observer.observe(newsletter);
+    }
+  }
+
+  initStickyBar();
+  document.addEventListener("astro:page-load", initStickyBar);
+</script>
