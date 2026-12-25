@@ -1381,7 +1381,14 @@ button { cursor: pointer; }
   cursor: pointer;
 }
 .otd-sticky-close:hover { color: #fff; border-color: var(--gold); }
-@media (max-width: 1239px) and (min-width: 700px) {
+@media (max-width: 1239px) and (min-width: 768px) {
+  /* Cadence player wraps to two rows here; 5.35rem left the sticky CTAs covered. */
+  .otd-sticky-bar {
+    bottom: 9.75rem;
+    width: min(38rem, calc(100% - 1.5rem));
+  }
+}
+@media (max-width: 767px) and (min-width: 700px) {
   .otd-sticky-bar {
     bottom: 5.35rem;
     width: min(38rem, calc(100% - 1.5rem));
